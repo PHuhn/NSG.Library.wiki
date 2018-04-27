@@ -48,76 +48,103 @@ integer value in the appSetting section in the config file.
 
 ----
 
-        <member name="T:NSG.Library.Helpers.Files">
-            <summary>
-            Static helpers for handling files.
-            </summary>
-        </member>
-        <member name="M:NSG.Library.Helpers.Files.TempFileName(System.String,System.String)">
-            <summary>
-            Create a temporary file name.
+
+== Class: Files ==
+ Static helpers for handling files.
+
+
+----
+
+
+=== Files.TempFileName(System.String,System.String) ===
+ Create a temporary file name.
 ==== Parameters ====
-            <param name="prefix">first part of file name
-             <example>file 'prefix' examples:
-              <list type="bullet">
-               <item><description>tmp</description></item>
-               <item><description>ni (as in app initials)</description></item>
-               <item><description>nsg (as in company initials)</description></item>
-              </list>
-             </example>
-            </param>
-            <param name="extent">the temporary file name extension:
-             <example>file 'extent' examples:
-              <list type="bullet">
-               <item><description>txt</description></item>
-               <item><description>tmp</description></item>
-               <item><description>log</description></item>
-              </list>
-             </example>
-            </param>
-            <returns>between the prefix and the extent is a GUID</returns>
-        </member>
-        <member name="M:NSG.Library.Helpers.Files.DeleteFile(System.String)">
-            <summary>
+===== prefix =====
+first part of file name
+====== file 'prefix' examples: ======
+* tmp
+* ni (as in app initials)
+* nsg (as in company initials)
+
+==== Parameters ====
+===== extent =====
+the temporary file name extension:
+ ====== file 'extent' examples: ======
+ * txt
+ * tmp
+ * log
+
+==== Return Value ====
+ string of prefix followed by GUID and extent
+
+
+----
+
+
+=== Files.DeleteFile(System.String) ===
             Delete the file
+
 ==== Parameters ====
-            <param name="fullFilePathAndName">full path and file name</param>
-        </member>
-        <member name="M:NSG.Library.Helpers.Files.MakeDirectory(System.String)">
-            <summary>
+===== fullFilePathAndName =====
+full path and file name
+
+
+----
+
+
+=== Files.MakeDirectory(System.String) ===
             Make a directory
-            </summary>
-            <param name="directoryName">name of the new direcory</param>
-        </member>
-        <member name="M:NSG.Library.Helpers.Files.FileToByteArray(System.String)">
-            <summary>
+
+==== Parameters ====
+===== directoryName =====
+name of the new direcory
+
+
+----
+
+
+=== Files.FileToByteArray(System.String) ===
             Read a file into a in-memory byte array.
+
 ==== Parameters ====
-            <param name="filePath">full path and file name</param>
-            <returns>byte array</returns>
-            <remarks>The opposite of ByteArrayToFile</remarks>
-        </member>
-        <member name="M:NSG.Library.Helpers.Files.ByteArrayToFile(System.Byte[],System.String)">
-            <summary>
+===== filePath =====
+full path and file name
+
+==== Return Value ====
+byte array
+
+
+----
+
+
+=== Files.ByteArrayToFile(System.Byte[],System.String) ===
             Write a file from an in-memory a byte array.
+
 ==== Parameters ====
-            <param name="file">byte array</param>
-            <param name="fullFileName">full path and file name</param>
-            <remarks>The opposite of FileToByteArray</remarks>
-        </member>
-=== FileNameCleaner(System.String) ===
+===== file =====
+byte array
+
+==== Parameters ====
+===== fullFileName =====
+full path and file name
+
+
+----
+
+
+=== Files.FileNameCleaner(System.String) ===
 Remove the following reserved characters and replace with a space.
-*               (less than)
-*             > (greater than)
-*             : (colon)
-*             " (double quote)
-*             / (forward slash)
-*             \ (backslash)
-*             | (vertical bar or pipe)
-*             ? (question mark)
-*             * (asterisk)
-*             , (comma)
-*               (amperstand)
+ *   (less than)
+ * > (greater than)
+ *  : (colon)
+ *  " (double quote)
+ *  / (forward slash)
+ *             \ (backslash)
+ *             | (vertical bar or pipe)
+ *             ? (question mark)
+ *             * (asterisk)
+ *             , (comma)
+ *               (amperstand)
 ==== Parameters ====
 ===== fileName =====
 file name with out path
