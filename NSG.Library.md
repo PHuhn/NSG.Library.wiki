@@ -1,4 +1,3 @@
-# NSG.Library
 Welcome to the NSG.Library wiki
 ## Overview
 This solution contains three .Net projects as follows:
