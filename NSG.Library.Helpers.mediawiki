@@ -50,14 +50,14 @@ integer value in the appSetting section in the config file.
 
 
 == Class: Files ==
- Static helpers for handling files.
+Static helpers for handling files.
 
 
 ----
 
 
 === Files.TempFileName(System.String,System.String) ===
- Create a temporary file name.
+Create a temporary file name.
 ==== Parameters ====
 ===== prefix =====
 first part of file name
@@ -69,20 +69,20 @@ first part of file name
 ==== Parameters ====
 ===== extent =====
 the temporary file name extension:
- ====== file 'extent' examples: ======
- * txt
- * tmp
- * log
+====== file 'extent' examples: ======
+* txt
+* tmp
+* log
 
 ==== Return Value ====
- string of prefix followed by GUID and extent
+string of prefix followed by GUID and extent
 
 
 ----
 
 
 === Files.DeleteFile(System.String) ===
-            Delete the file
+Delete the file
 
 ==== Parameters ====
 ===== fullFilePathAndName =====
@@ -93,7 +93,7 @@ full path and file name
 
 
 === Files.MakeDirectory(System.String) ===
-            Make a directory
+Make a directory
 
 ==== Parameters ====
 ===== directoryName =====
@@ -104,7 +104,7 @@ name of the new direcory
 
 
 === Files.FileToByteArray(System.String) ===
-            Read a file into a in-memory byte array.
+Read a file into a in-memory byte array.
 
 ==== Parameters ====
 ===== filePath =====
@@ -118,7 +118,7 @@ byte array
 
 
 === Files.ByteArrayToFile(System.Byte[],System.String) ===
-            Write a file from an in-memory a byte array.
+Write a file from an in-memory a byte array.
 
 ==== Parameters ====
 ===== file =====
@@ -134,17 +134,18 @@ full path and file name
 
 === Files.FileNameCleaner(System.String) ===
 Remove the following reserved characters and replace with a space.
- *   (less than)
- * > (greater than)
- * : (colon)
- * " (double quote)
- * / (forward slash)
- * \ (backslash)
- * | (vertical bar or pipe)
- * ? (question mark)
- * * (asterisk)
- * , (comma)
- *   (amperstand)
+*   (less than)
+* > (greater than)
+* : (colon)
+* " (double quote)
+* / (forward slash)
+* \ (backslash)
+* | (vertical bar or pipe)
+* ? (question mark)
+* * (asterisk)
+* , (comma)
+*   (amperstand)
+
 ==== Parameters ====
 ===== fileName =====
 file name with out path
