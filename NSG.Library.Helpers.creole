@@ -1,0 +1,50 @@
+NSG.Library.Helpers is a collection of support helper (static) methods.
+The helper methods are in three classes as follows:
+* App setting configuration retrieval (Config),
+* Files and file system utilities (Files),
+* Operation system (OS) command execution (OS).
+
+== Config (NSG.Library.Helpers.Config) ==
+Static helpers for handling AppSettings configuration.
+
+=== GetStringAppSettingConfigValue(System.String,System.String) ===
+Get a value from the AppSetting section of the web config.
+==== Parameters ====
+===== configAppKey =====
+AppSetting key value
+===== defaultValue =====
+if not found return this value
+==== Return Value ====
+string of the value in the appSetting section in the config file.
+
+
+----
+
+
+=== GetBoolAppSettingConfigValue(System.String,System.Boolean) ===
+Get a value from the AppSetting section of the web config.
+==== Parameters ====
+===== configAppKey =====
+AppSetting key value
+===== defaultValue =====
+if not found return this boolean value
+==== Return Value ====
+boolean value in the appSetting section in the config file.
+
+
+----
+
+
+=== GetIntAppSettingConfigValue(System.String,System.Int32) ===
+Get a value from the AppSetting section of the web config.
+==== Parameters ====
+===== configAppKey =====
+AppSetting key value
+===== defaultValue =====
+if not found return this integer value
+==== Return Value ====
+integer value in the appSetting section in the config file.
+
+
+----
+
