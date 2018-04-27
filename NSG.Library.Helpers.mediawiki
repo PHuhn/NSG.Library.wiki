@@ -136,15 +136,15 @@ full path and file name
 Remove the following reserved characters and replace with a space.
  *   (less than)
  * > (greater than)
- *  : (colon)
- *  " (double quote)
- *  / (forward slash)
- *             \ (backslash)
- *             | (vertical bar or pipe)
- *             ? (question mark)
- *             * (asterisk)
- *             , (comma)
- *               (amperstand)
+ * : (colon)
+ * " (double quote)
+ * / (forward slash)
+ * \ (backslash)
+ * | (vertical bar or pipe)
+ * ? (question mark)
+ * * (asterisk)
+ * , (comma)
+ *   (amperstand)
 ==== Parameters ====
 ===== fileName =====
 file name with out path
