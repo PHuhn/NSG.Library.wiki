@@ -48,3 +48,95 @@ integer value in the appSetting section in the config file.
 
 ----
 
+        <member name="T:NSG.Library.Helpers.Files">
+            <summary>
+            Static helpers for handling files.
+            </summary>
+        </member>
+        <member name="M:NSG.Library.Helpers.Files.TempFileName(System.String,System.String)">
+            <summary>
+            Create a temporary file name.
+==== Parameters ====
+            <param name="prefix">first part of file name
+             <example>file 'prefix' examples:
+              <list type="bullet">
+               <item><description>tmp</description></item>
+               <item><description>ni (as in app initials)</description></item>
+               <item><description>nsg (as in company initials)</description></item>
+              </list>
+             </example>
+            </param>
+            <param name="extent">the temporary file name extension:
+             <example>file 'extent' examples:
+              <list type="bullet">
+               <item><description>txt</description></item>
+               <item><description>tmp</description></item>
+               <item><description>log</description></item>
+              </list>
+             </example>
+            </param>
+            <returns>between the prefix and the extent is a GUID</returns>
+        </member>
+        <member name="M:NSG.Library.Helpers.Files.DeleteFile(System.String)">
+            <summary>
+            Delete the file
+==== Parameters ====
+            <param name="fullFilePathAndName">full path and file name</param>
+        </member>
+        <member name="M:NSG.Library.Helpers.Files.MakeDirectory(System.String)">
+            <summary>
+            Make a directory
+            </summary>
+            <param name="directoryName">name of the new direcory</param>
+        </member>
+        <member name="M:NSG.Library.Helpers.Files.FileToByteArray(System.String)">
+            <summary>
+            Read a file into a in-memory byte array.
+==== Parameters ====
+            <param name="filePath">full path and file name</param>
+            <returns>byte array</returns>
+            <remarks>The opposite of ByteArrayToFile</remarks>
+        </member>
+        <member name="M:NSG.Library.Helpers.Files.ByteArrayToFile(System.Byte[],System.String)">
+            <summary>
+            Write a file from an in-memory a byte array.
+==== Parameters ====
+            <param name="file">byte array</param>
+            <param name="fullFileName">full path and file name</param>
+            <remarks>The opposite of FileToByteArray</remarks>
+        </member>
+=== FileNameCleaner(System.String) ===
+Remove the following reserved characters and replace with a space.
+*               (less than)
+*             > (greater than)
+*             : (colon)
+*             " (double quote)
+*             / (forward slash)
+*             \ (backslash)
+*             | (vertical bar or pipe)
+*             ? (question mark)
+*             * (asterisk)
+*             , (comma)
+*               (amperstand)
+==== Parameters ====
+===== fileName =====
+file name with out path
+==== Return Value ====
+A clean file name
+
+
+----
+
+
+== OS (NSG.Library.Helpers.OS) ==
+Static helpers for handling Operating System interaction.
+
+=== CallOperatingSystemCmd(System.String,System.String) ===
+Execute the operating system command.
+==== Parameters ====
+===== cmdStr =====
+The command string to execute in the operating system.
+===== workingDirectory =====
+The base directory to start the OS command.
+==== Return Value ====
+String of the output of the command.
