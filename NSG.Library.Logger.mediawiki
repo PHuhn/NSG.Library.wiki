@@ -195,21 +195,25 @@ List of string
 Make the log a singleton and globally available.
 Early in the application
 '''For example:''' 
-<code>
-            public void Configuration(IAppBuilder app)
-            {
-                ...
-                // Globally configure logging and replace default List-Logger
-                // with SQL-Logger.
-                NSG.Library.Logger.Log.Logger = new WebSrv.Models.SQLLogger(
-                    ApplicationDbContext.Create(),
-                    WebSrv.Models.Constants.ApplicationLoggerName);
-            }
-</code>
+  public void Configuration(IAppBuilder app)
+  {
+      ...
+      // Globally configure logging and replace default List-Logger
+      // with SQL-Logger.
+      NSG.Library.Logger.Log.Logger = new WebSrv.Models.SQLLogger(
+          ApplicationDbContext.Create(),
+          WebSrv.Models.Constants.ApplicationLoggerName);
+  }
 
 === Properties ===
 ==== Logger ====
 The globally-shared logger.
+===== System.ArgumentNullException =====
+
+
+----
+
+
 == Class: LogData ==
 The Log class.
 === Properties ===
@@ -224,17 +228,15 @@ The method that called log.
 ==== LogLevel ====
 The log level, can be used to limit, depending on the implementation.
 ==== Level ====
-The human value of the above 'LogLevel'.
+Level is the human readable value of the above 'LogLevel'.
 ==== UserAccount ====
 The user identity of the caller.
 ==== Message ====
- Log message.
+Log message.
 ==== Exception ====
-The exception, including the stack trace.
-
-
-----
-
-
-=== LogData.ToString ===
-Create a 'to string'.
+The string value of the exception, including the stack trace.
+=== Methods ===
+==== ToString() ====
+Formatted string value of the class properties.
+===== Return Value =====
+Formatted string of the properties.
