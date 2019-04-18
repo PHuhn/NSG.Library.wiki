@@ -1,7 +1,10 @@
 = Assembly: NSG.Library.Logger =
 = Namespace: NSG.Library.Logger =
-The namespace contains classes for defining an interface for logging
-and a simple implementation of the inferface.
+The namespace contains classes for defining an interface for logging and a simple implementation of the interface.
+
+
+----
+
 
 == Class: ILogData ==
 Structure of the logging data.
@@ -24,192 +27,185 @@ The user identity of the caller.
 Log message.
 ==== Exception ====
 The exception, including the stack trace.
+=== Methods ===
+==== ToString() ====
+Create a 'to string'.
+===== Return Value =====
+formatted string of the properties.
 
 
 ----
 
 
-=== SG.Library.Logger.ILogData.ToString ===
-Create a 'to string'.
 == Class: LoggingLevel ==
 Enum of various logging levels
-Note: [Range(typeof(byte), "0", "4", ErrorMessage = "'LogLevel' must be between 0 and 4")]
+Note:
+[Range(typeof(byte), "0", "4", ErrorMessage = "'LogLevel' must be between 0 and 4")]
+=== Fields ===
+==== Audit ====
 if one would like to implement some sort of change auditing
-For exceptions an other errors
+==== Error ====
+For exceptions and other errors
+==== Warning ====
 Warning level of logs
+==== Info ====
 Info level of logs
+==== Debug ====
 Debug level of logs
+==== Verbose ====
 Verbose level of logs
+
+
+----
+
+
 == Class: ILogger ==
 Interface for Logger
-
-
-----
-
-
-=== SG.Library.Logger.ILogger.Log(System.Byte,System.String,System.String,System.String,System.String) ===
-Insert one row into Log
-Calling log from the web api
-
-==== Parameters ====
-===== severity =====
-
+=== Methods ===
+==== Log(System.Byte,System.String,System.String,System.String,System.String) ====
+===== Parameters =====
+====== severity ======
 Range of byte: "0", "4"
 See 'LoggingLevel' enum, must be between 0 and 4
-===== user =====
+====== user ======
 The user identity
-
-===== method =====
+====== method ======
 method calling log
-
-===== message =====
+====== message ======
 the log message
-
-===== exception =====
+====== exception ======
 the exception, including the stack trace
-
-==== Return Value ====
-the id
-
-
-----
-
-
-=== Logger.ILogger.Log(NSG.Library.Logger.LoggingLevel,System.String,System.Reflection.MethodBase,System.String,System.Exception) ===
 Insert one row into Log
-
-==== Parameters ====
-===== severity =====
-
-Enum of 'LoggingLevel', must be between 0 and 4
-===== user =====
-The user identity
-
-===== method =====
-MethodBase
-
-===== message =====
-the log message
-
-===== exception =====
-the exception, including the stack trace
-
-==== Return Value ====
+Calling log from the web api
+===== Return Value =====
 the id
 
 
 ----
 
 
-=== ILogger.ListString(System.Int32) ===
-Return a string listing.
+==== Log(NSG.Library.Logger.LoggingLevel,System.String,System.Reflection.MethodBase,System.String,System.Exception) ====
+===== Parameters =====
+====== severity ======
+Enum of 'LoggingLevel', must be between 0 and 4
+            
+====== user ======
+The user identity
+====== method ======
+MethodBase
+====== message ======
+the log message
+====== exception ======
+the exception, including the stack trace
+Insert one row into Log
+(Calling log from C#)
+===== Return Value =====
+the id
 
-==== Parameters ====
-===== lastCount =====
+
+----
+
+
+==== ListString(System.Int32) ====
+===== Parameters =====
+====== lastCount ======
 Count of last log records to return
-
-==== Return Value ====
+Return a string listing.
+===== Return Value =====
 List of string
+
+
+----
+
 
 == Class: ListLogger ==
 A simple implementation of ILogger
-
-
-----
-
-
-=== ListLogger.#ctor(System.String,System.Int32) ===
+=== Constructors ===
+==== ListLogger(System.String,System.Int32) ====
+===== Parameters =====
+====== application ======
+An application name for reporting the log.
+====== max ======
+The maximum number of logs.  Default is 100 and the minimum is 10.
 A simple implementation of ILogger using List of Log
 
-==== Parameters ====
-===== application =====
-
-An application name for reporting the log.
-===== max =====
-
-The maximum number of logs.  Default is 100 and the minimum is 10.
-
 
 ----
 
 
-=== ListLogger.Log(NSG.Library.Logger.LoggingLevel,System.String,System.Reflection.MethodBase,System.String,System.Exception) ===
-Insert one row into Log
-
-==== Parameters ====
-===== severity =====
-
+=== Methods ===
+==== Log(NSG.Library.Logger.LoggingLevel,System.String,System.Reflection.MethodBase,System.String,System.Exception) ====
+===== Parameters =====
+====== severity ======
 Enum of 'LoggingLevel', must be between 0 and 4
-===== user =====
+====== user ======
 The user identity
-
-===== method =====
+====== method ======
 MethodBase.GetCurrentMethod()
-
-===== message =====
+====== message ======
 the log message
-
-===== exception =====
+====== exception ======
 the exception, including the stack trace
-
-==== Return Value ====
+Insert one row into Log
+(Calling log from C#)
+===== Return Value =====
 the id
 
 
 ----
 
 
-=== ListLogger.Log(System.Byte,System.String,System.String,System.String,System.String) ===
-Insert one row into Log
-Calling log from the web api
-
-==== Parameters ====
-===== severity =====
-
+==== Log(System.Byte,System.String,System.String,System.String,System.String) ====
+===== Parameters =====
+====== severity ======
 Range of byte: "0", "4"
 See 'LoggingLevel' enum, must be between 0 and 4
-===== user =====
+            
+====== user ======
 The user identity
-
-===== method =====
+====== method ======
 method calling log
-
-===== message =====
+====== message ======
 the log message
-
-===== exception =====
+====== exception ======
 the exception, including the stack trace
-
-==== Return Value ====
+Insert one row into Log
+            Calling log from the web api
+===== Return Value =====
 the id
 
 
 ----
 
 
-=== ListLogger.ListString(System.Int32) ===
-Return a string listing.
-
-==== Parameters ====
-===== lastCount =====
-
+==== ListString(System.Int32) ====
+===== Parameters =====
+====== lastCount ======
 Count of last log records to return
-
-==== Return Value ====
+            
+Return a string listing.
+===== Return Value =====
 List of string
 
-== Class: Log ==
-Make the log a singleton and globally available, early in the application
 
-  public void Configuration(IAppBuilder app)
-  {
-      ...
-      // Globally configure logging and replace default List-Logger
-      // with SQL-Logger.
-      NSG.Library.Logger.Log.Logger = new WebSrv.Models.SQLLogger(
-          ApplicationDbContext.Create(),
-          WebSrv.Models.Constants.ApplicationLoggerName);
-  }
+----
+
+
+== Class: Log ==
+Make the log a singleton and globally available.
+Early in the application
+'''For example:''' 
+<code>
+            public void Configuration(IAppBuilder app)
+            {
+                ...
+                // Globally configure logging and replace default List-Logger
+                // with SQL-Logger.
+                NSG.Library.Logger.Log.Logger = new WebSrv.Models.SQLLogger(
+                    ApplicationDbContext.Create(),
+                    WebSrv.Models.Constants.ApplicationLoggerName);
+            }
+</code>
 
 === Properties ===
 ==== Logger ====
