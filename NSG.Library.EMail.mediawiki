@@ -1,612 +1,537 @@
 = Assembly: NSG.Library.EMail =
 = Namespace: NSG.Library.EMail =
-The namespace contains a class for emailing via SMTP or SendGrid or
-Mailgun (Mailgun is untested).  This requires an ILogger.  
-NSG.Library.Logger has the default.
+The namespace contains a class
+for emailing via SMTP or SendGrid or Mailgun (Mailgun is untested).
+This requires an ILogger.  NSG.Library.Logger has the default.
 Also needs NSG.Library.Helpers for reading the appSettings.
 Finally, it needs the following appSettings (see the tests):
-* Email:Enabled
-* Email:TestEmailName
-* Email:UseService
-* Email:ApiKey
-* Email:MailgunDomain
+*  Email:Enabled
+*  Email:TestEmailName
+*  Email:UseService
+*  Email:ApiKey
+*  Email:MailgunDomain
+
+
+----
+
+
 == Class: EMail ==
-A fluent interface for smtp mail message.
-Example:
-
-    new EMail( from, to, "Subject", "Body").Send()
-
+A fluent interface for smtp mail message
+'''Remarks:''' Example: <code>new EMail( from, to, "Subject", "Body").Send()</code>
+=== Fields ===
+==== Logging ====
 This is an implementation of ILogging.  Errors are loggged
 to the ILogger during the sending of email.
-
-
-----
-
-
-=== EMail.&#35;ctor(System.String,System.String,System.String,System.String) ===
-Instantiate the SMTP MailMessage class using the four parameters.
-This sample shows how to call this constructor.
-
-    IEMail _mail = new EMail("testfrom@example.com", "testto@example.com", "Sending email is Fun", "This is a test email.").Send();
-
-
-==== Parameters ====
-===== fromAddress =====
+=== Constructors ===
+==== EMail(System.String,System.String,System.String,System.String) ====
+===== Parameters =====
+====== fromAddress ======
 From email address
-===== toAddress =====
+====== toAddress ======
 To email address
-===== subject =====
+====== subject ======
 Email subject line
-===== message =====
+====== message ======
 Email body
-
-==== Return Value ====
+Instantiate the SMTP MailMessage class using the four parameters.
+'''For example:''' This sample shows how to call this constructor.
+  IEMail _mail = new EMail("testfrom@example.com", "testto@example.com", "Sending email is Fun", "This is a test email.").Send();
+===== Return Value =====
 IEMail to allow fluent design.
 
 
 ----
 
 
-=== EMail.&#35;ctor(NSG.Library.Logger.ILogger,System.String,System.String,System.String,System.String) ===
-Instantiate the SMTP MailMessage class using the four parameters.
-This sample shows how to call this constructor:
-
-
-    IEMail _mail = new EMail(Log.Logger, "testfrom@example.com", "testto@example.com", "Sending email is Fun", "This is a test email.").Send();
-
-
-==== Parameters ====
-===== logging =====
+==== EMail(NSG.Library.Logger.ILogger,System.String,System.String,System.String,System.String) ====
+===== Parameters =====
+====== logging ======
 This injects an implementation of ILogging from NSG.Library.Logger
-===== fromAddress =====
+====== fromAddress ======
 From email address
-===== toAddress =====
+====== toAddress ======
 To email address
-===== subject =====
+====== subject ======
 Email subject line
-===== message =====
+====== message ======
 Email body
-
-==== Return Value ====
+Instantiate the SMTP MailMessage class using the four parameters.
+'''For example:''' This sample shows how to call this constructor.
+  IEMail _mail = new EMail(Log.Logger, "testfrom@example.com", "testto@example.com", "Sending email is Fun", "This is a test email.").Send();
+===== Return Value =====
 IEMail to allow fluent design.
 
 
 ----
 
 
-=== EMail.&#35;ctor ===
+==== EMail() ====
 Instantiate the SMTP MailMessage class using no parameters.
-This sample shows how to call this constructor.
-
-
-    MailAddress _from = new MailAddress("testfrom@example.com", "Example From User");
-    MailAddress _to = new MailAddress("testto@example.com", "Example To User");
-    string _subject = "Sending email is fun";
-    string _text = "This is a test email.";
-    IEMail _mail = new EMail().From(_from).To(_to).Subject(_subject).Body(_text).Send();
-
-
-==== Return Value ====
+'''For example:''' This sample shows how to call this constructor.
+  MailAddress _from = new MailAddress("testfrom@example.com", "Example From User");
+  MailAddress _to = new MailAddress("testto@example.com", "Example To User");
+  string _subject = "Sending email is fun";
+  string _text = "This is a test email.";
+  IEMail _mail = new EMail().From(_from).To(_to).Subject(_subject).Body(_text).Send();
+===== Return Value =====
 IEMail to allow fluent design.
 
 
 ----
 
 
-=== EMail.&#35;ctor(NSG.Library.Logger.ILogger) ===
-Instantiate the SMTP MailMessage class using one parameter of logging.
-This sample shows how to call this constructor.
-
-
-    MailAddress _from = new MailAddress("testfrom@example.com", "Example From User");
-    MailAddress _to = new MailAddress("testto@example.com", "Example To User");
-    string _subject = "Sending email is fun";
-    string _text = "This is a test email.";
-    IEMail _mail = new EMail(Log.Logger).From(_from).To(_to).Subject(_subject).Body(_text).Send();
-
-
-==== Parameters ====
-===== logging =====
+==== EMail(NSG.Library.Logger.ILogger) ====
+===== Parameters =====
+====== logging ======
 This injects an implementation of ILogging from NSG.Library.Logger
-
-==== Return Value ====
+Instantiate the SMTP MailMessage class using one parameter of logging.
+'''For example:''' This sample shows how to call this constructor.
+  MailAddress _from = new MailAddress("testfrom@example.com", "Example From User");
+  MailAddress _to = new MailAddress("testto@example.com", "Example To User");
+  string _subject = "Sending email is fun";
+  string _text = "This is a test email.";
+  IEMail _mail = new EMail(Log.Logger).From(_from).To(_to).Subject(_subject).Body(_text).Send();
+===== Return Value =====
 IEMail to allow fluent design.
 
 
 ----
 
 
-=== EMail.NewMailMessage(System.String,System.String,System.String,System.String) ===
-Given and EMail instance, start a new email message by
-instantiating a new SMTP MailMessage class without parameters.
-
-==== Parameters ====
-===== fromAddress =====
+=== Methods ===
+==== NewMailMessage(System.String,System.String,System.String,System.String) ====
+===== Parameters =====
+====== fromAddress ======
 the from email address
-===== toAddress =====
+====== toAddress ======
 the from email address
-===== subject =====
+====== subject ======
 the subject line
-===== message =====
+====== message ======
 the message body
-
-==== Return Value ====
-return its self
-
-
-----
-
-
-=== EMail.NewMailMessage ===
 Given and EMail instance, start a new email message by
 instantiating a new SMTP MailMessage class without parameters.
-
-==== Return Value ====
+===== Return Value =====
 return its self
 
 
 ----
 
 
-=== EMail.From(System.String) ===
+==== NewMailMessage() ====
+Given and EMail instance, start a new email message by
+instantiating a new SMTP MailMessage class without parameters.
+===== Return Value =====
+return its self
+
+
+----
+
+
+==== From(System.String) ====
+===== Parameters =====
+====== fromAddress ======
+string of an email address
 Set the single from address
-
-==== Parameters ====
-===== fromAddress =====
-string of an email address
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== EMail.From(System.String,System.String) ===
-Set the single from email address
-
-==== Parameters ====
-===== fromAddress =====
+==== From(System.String,System.String) ====
+===== Parameters =====
+====== fromAddress ======
 string of an email address
-===== name =====
+====== name ======
 display name of the email address
-
-==== Return Value ====
-itself, IEMail to allow fluent design.
-
-
-----
-
-
-=== EMail.From(System.Net.Mail.MailAddress) ===
 Set the single from email address
-
-==== Parameters ====
-===== fromAddress =====
-A MailAddress, including an email address and the name
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== EMail.To(System.String) ===
+==== From(System.Net.Mail.MailAddress) ====
+===== Parameters =====
+====== fromAddress ======
+A MailAddress, including an email address and the name
+Set the single from email address
+===== Return Value =====
+itself, IEMail to allow fluent design.
+
+
+----
+
+
+==== To(System.String) ====
+===== Parameters =====
+====== toAddress ======
+an email address
 Add a To email address.
-
-==== Parameters ====
-===== toAddress =====
-an email address
-
-==== Return Value ====
+===== Return Value =====
 return its self
 
 
 ----
 
 
-=== EMail.To(System.String,System.String) ===
+==== To(System.String,System.String) ====
+===== Parameters =====
+====== toAddress ======
+an email address
+====== name ======
+display name of the email address
 Add a to email address.
-
-==== Parameters ====
-===== toAddress =====
-an email address
-===== name =====
-display name of the email address
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== EMail.To(System.Net.Mail.MailAddress) ===
+==== To(System.Net.Mail.MailAddress) ====
+===== Parameters =====
+====== toAddress ======
+A MailAddress, including an email address and the name
 Add a to email address.
-
-==== Parameters ====
-===== toAddress =====
-A MailAddress, including an email address and the name
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== EMail.CC(System.String) ===
-Add a carbon copy (cc) email address.
-
-==== Parameters ====
-===== ccAddress =====
+==== CC(System.String) ====
+===== Parameters =====
+====== ccAddress ======
 an email address
-
-==== Return Value ====
+Add a carbon copy (cc) email address.
+===== Return Value =====
 return its self
 
 
 ----
 
 
-=== EMail.CC(System.String,System.String) ===
-Add a carbon copy (cc) email address.
-
-==== Parameters ====
-===== ccAddress =====
+==== CC(System.String,System.String) ====
+===== Parameters =====
+====== ccAddress ======
 an email address
-===== name =====
+====== name ======
 display name of the email address
-
-==== Return Value ====
-itself, IEMail to allow fluent design.
-
-
-----
-
-
-=== EMail.CC(System.Net.Mail.MailAddress) ===
 Add a carbon copy (cc) email address.
-
-==== Parameters ====
-===== ccAddress =====
-A MailAddress, including an email address and the name
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== EMail.BCC(System.String) ===
-Add a blind carbon copy (bcc) email address.
+==== CC(System.Net.Mail.MailAddress) ====
+===== Parameters =====
+====== ccAddress ======
+A MailAddress, including an email address and the name
+Add a carbon copy (cc) email address.
+===== Return Value =====
+itself, IEMail to allow fluent design.
 
-==== Parameters ====
-===== bccAddress =====
+
+----
+
+
+==== BCC(System.String) ====
+===== Parameters =====
+====== bccAddress ======
 an email address
-
-==== Return Value ====
+Add a blind carbon copy (bcc) email address.
+===== Return Value =====
 return its self
 
 
 ----
 
 
-=== EMail.BCC(System.String,System.String) ===
-Add a blind carbon copy (bcc) email address.
-
-==== Parameters ====
-===== bccAddress =====
+==== BCC(System.String,System.String) ====
+===== Parameters =====
+====== bccAddress ======
 an email address
-===== name =====
+====== name ======
 display name of the email address
-
-==== Return Value ====
-itself, IEMail to allow fluent design.
-
-
-----
-
-
-=== EMail.BCC(System.Net.Mail.MailAddress) ===
 Add a blind carbon copy (bcc) email address.
-
-==== Parameters ====
-===== bccAddress =====
-A MailAddress, including an email address and the name
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== EMail.Subject(System.String) ===
-Set the title of email message.
+==== BCC(System.Net.Mail.MailAddress) ====
+===== Parameters =====
+====== bccAddress ======
+A MailAddress, including an email address and the name
+Add a blind carbon copy (bcc) email address.
+===== Return Value =====
+itself, IEMail to allow fluent design.
 
-==== Parameters ====
-===== subject =====
+
+----
+
+
+==== Subject(System.String) ====
+===== Parameters =====
+====== subject ======
 the subject line
-
-==== Return Value ====
+Set the title of email message.
+===== Return Value =====
 return its self
 
 
 ----
 
 
-=== EMail.Body(System.String) ===
-Set the body of the email message.
-
-==== Parameters ====
-===== body =====
+==== Body(System.String) ====
+===== Parameters =====
+====== body ======
 Email body
-
-==== Return Value ====
+Set the body of the email message.
+===== Return Value =====
 return its self
 
 
 ----
 
 
-=== EMail.Html(System.Boolean) ===
-Is the mail message body Html
-
-==== Parameters ====
-===== isBodyHtml =====
+==== Html(System.Boolean) ====
+===== Parameters =====
+====== isBodyHtml ======
 true ot false, is body Html
-
-==== Return Value ====
+Is the mail message body Html
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== EMail.Attachment(System.Byte[],System.String,System.String) ===
-Add an attachment to the mail message.
-This sample shows how to call this constructor.
-
-
-    IEMail _mail = new EMail("testfrom@example.com", "testto@example.com", "Sending email is Fun", "This is a test email.")
-         .Attachment(_textBuffer, _textFile, _textMimeType).Send();
-
-
-==== Parameters ====
-===== buffer =====
+==== Attachment(System.Byte[],System.String,System.String) ====
+===== Parameters =====
+====== buffer ======
 byte buffer containing the attachment
-===== displayName =====
+====== displayName ======
 name placed on the attachment
-===== mimeType =====
+====== mimeType ======
 mime type like 'application/pdf'
-
-==== Return Value ====
+Add an attachment to the mail message.
+'''For example:''' This sample shows how to call this constructor.
+  IEMail _mail = new EMail("testfrom@example.com", "testto@example.com", "Sending email is Fun", "This is a test email.")
+      .Attachment(_textBuffer, _textFile, _textMimeType).Send();
+===== Return Value =====
 return its self
 
 
 ----
 
 
-=== EMail.Send ===
+==== Send() ====
 Use appropriate EMail to send out the message/attachments.
 After sending clean-up the attachments and the streams and finally the mail-message.
-
-==== Return Value ====
+===== Return Value =====
 return its self
 
 
 ----
 
 
-=== EMail.SendAsync ===
+==== SendAsync() ====
 Use MMPA.Library.EMailing to send out the message/attachments.
 After sending clean-up the attachments and the streams and finally the mail-message.
-
-==== Return Value ====
+===== Return Value =====
 return its self
 
 
 ----
 
 
-=== EMail.GetMailMessage ===
+==== GetMailMessage() ====
 Get the current MailMessage
-
-==== Return Value ====
+===== Return Value =====
 the current MailMessage
 
 
 ----
 
 
-=== EMail.Logs(System.Int32) ===
-retrurn the last few log messages...
-
-==== Parameters ====
-===== lastCount =====
+==== Logs(System.Int32) ====
+===== Parameters =====
+====== lastCount ======
 Count of last log records to return
-
-==== Return Value ====
+return the last few log messages...
+===== Return Value =====
 list of strings
 
 
 ----
 
 
-=== EMail.Emails ===
+==== Emails() ====
 Output the list of string of the last max emails sent
-
-==== Return Value ====
+===== Return Value =====
 list of strings
 
 
 ----
 
 
-=== EMail.CleanUp ===
+==== CleanUp() ====
 Naturally and automatically dispose of mail-message resource.
 
 
 ----
 
 
-=== EMail.EmailToString ===
+==== EmailToString() ====
 Format a string of the current mail message
-
-==== Return Value ====
+===== Return Value =====
 formated string of a mail message
 
 
 ----
 
 
-=== EMail.ToEmailAddress(System.Net.Mail.MailAddress) ===
-Format and SMTP MailAddress structure to a string
-
-==== Parameters ====
-===== mailAddress =====
+==== ToEmailAddress(System.Net.Mail.MailAddress) ====
+===== Parameters =====
+====== mailAddress ======
 SMTP MailAddress
-
-==== Return Value ====
+Format and SMTP MailAddress structure to a string
+===== Return Value =====
 string like Phil Huhn PHuhn@yahoo.com
 
 
 ----
 
 
-=== EMail.SendList ===
+==== SendList() ====
 Write the current email to a list of string
-=== Properties ===
-==== MailgunUrl ====
-Property to override the default MailGun URL.
 
 
 ----
 
 
-=== EMail.ToMailGun ===
+=== Properties ===
+==== MailgunUrl ====
+Property to override the default MailGun URL.
+==== ToMailGun() ====
 Translate from MailMessage to MultipartFormDataContent.
-
-==== Return Value ====
+===== Return Value =====
 MultipartFormDataContent (see unit test)
 
 
 ----
 
 
-=== EMail.SendMailGunAsync(System.String,System.String) ===
+==== SendMailGunAsync(System.String,System.String) ====
+===== Parameters =====
+====== apiKey ======
+The MailGun api key.
+====== domainName ======
+Your domain defined with MailGun.
 Send the email and any attachments, via the MailGun async task.
 Note: this was not tested (did not have an account).
-
-==== Parameters ====
-===== apiKey =====
-The MailGun api key.
-===== domainName =====
-Your domain defined with MailGun.
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== EMail.ConvertToEmailAddress(System.Net.Mail.MailAddress) ===
-llamda method to move MailAddress email address to a new SendGrid EmailAddress address.
-
-==== Parameters ====
-===== address =====
+==== ConvertToEmailAddress(System.Net.Mail.MailAddress) ====
+===== Parameters =====
+====== address ======
 a MailAddress email address
-
-==== Return Value ====
+lambda method to move MailAddress email address to a 
+new SendGrid EmailAddress address.
+===== Return Value =====
 a new SendGrid EmailAddress address
 
 
 ----
 
 
-=== EMail.ConvertToMailAddress(SendGrid.Helpers.Mail.EmailAddress) ===
-llamda method to move SendGrid EmailAddress email address to a 
-new MS SMTP MailAddress address.
-
-==== Parameters ====
-===== address =====
+==== ConvertToMailAddress(SendGrid.Helpers.Mail.EmailAddress) ====
+===== Parameters =====
+====== address ======
 a SendGrid EmailAddress email address
-
-==== Return Value ====
+lambda method to move SendGrid EmailAddress email address to a new MS SMTP MailAddress address.
+===== Return Value =====
 a new MS SMTP MailAddress address
 
 
 ----
 
 
-=== EMail.ToSendGrid ===
+==== ToSendGrid() ====
 Translate from MailMessage to SendGridMessage.
-
-==== Return Value ====
+===== Return Value =====
 a new SendGrid SendGridMessage message found in SendGrid.Helpers.Mail
 
 
 ----
 
 
-=== EMail.NewMailMessage(SendGrid.Helpers.Mail.SendGridMessage) ===
-Convert a SendGridMessage mail message, and load it into a new message.
-This sample shows how to call the NewMailMessage method.
-
-
-    // translate the message from json string of SendGrid message type
-    JavaScriptSerializer j = new JavaScriptSerializer();
-    SendGridMessage _sgm = (SendGridMessage)j.Deserialize(_jsonString, typeof(SendGridMessage));
-    IEMail _email = new EMail(Log.Logger).NewMailMessage(_sgm).Send();
-
-
-==== Parameters ====
-===== sgm =====
+==== NewMailMessage(SendGrid.Helpers.Mail.SendGridMessage) ====
+===== Parameters =====
+====== sgm ======
 a SendGridMessage mail message from SendGrid.Helpers.Mail
+Convert a SendGridMessage mail message, and load it into a new message.
+'''For example:''' This sample shows how to call the NewMailMessage method.
+  // translate the message from json string of SendGrid message type
+  JavaScriptSerializer j = new JavaScriptSerializer();
+  SendGridMessage _sgm = (SendGridMessage)j.Deserialize(_jsonString, typeof(SendGridMessage));
+  IEMail _email = new EMail(Log.Logger).NewMailMessage(_sgm).Send();
 
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== EMail.SendSendGridAsync(System.String) ===
-Send the email and any attachments, via the SendGrid async task.
-
-==== Parameters ====
-===== apiKey =====
+==== SendSendGridAsync(System.String) ====
+===== Parameters =====
+====== apiKey ======
 The SendGrid api key
-
-==== Return Value ====
+Send the email and any attachments, via the SendGrid async task.
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== EMail.SendSmtp ===
+==== SendSmtp() ====
 Send the email and any attachments, via the SMTP.
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== EMail.SendSmtpAsync ===
+==== SendSmtpAsync() ====
 Send the email and any attachments, via the SMTP async task.
 After sending clean-up the attachments and the streams and finally the mail-message.
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
+
+
+----
+
+
 == Class: IEMail ==
-The <see cref="N:NSG.Library.EMail"/> namespace contains a class
+The namespace contains a class
 for emailing via SMTP or SendGrid or Mailgun (Mailgun is untested).
 This requires an ILogger.  NSG.Library.Logger has the default.
 Also needs NSG.Library.Helpers for reading the appSettings.
@@ -622,417 +547,366 @@ Finally, it needs the following appSettings (see the tests):
 ----
 
 
-=== IEMail.NewMailMessage(System.String,System.String,System.String,System.String) ===
-Instantiate the SMTP MailMessage class using the four parameters.
-
-==== Parameters ====
-===== fromAddress =====
+=== Methods ===
+==== NewMailMessage(System.String,System.String,System.String,System.String) ====
+===== Parameters =====
+====== fromAddress ======
 From email address
-===== toAddress =====
+====== toAddress ======
 To email address
-===== subject =====
+====== subject ======
 Email subject line
-===== message =====
+====== message ======
 Email body
-
-==== Return Value ====
+Instantiate the SMTP MailMessage class using the four parameters.
+===== Return Value =====
 IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.NewMailMessage ===
+==== NewMailMessage() ====
 Instantiate the SMTP MailMessage class without parameters.
-
-==== Return Value ====
+===== Return Value =====
 IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.NewMailMessage(SendGrid.Helpers.Mail.SendGridMessage) ===
-Load a SendGridMessage mail message into this message
-This sample shows how to call the NewMailMessage method.
-
-
-    // translate the message from json string of SendGrid message type
-    JavaScriptSerializer j = new JavaScriptSerializer();
-    SendGridMessage _sgm = (SendGridMessage)j.Deserialize(_jsonString, typeof(SendGridMessage));
-    IEMail _email = new EMail(Log.Logger).NewMailMessage(_sgm).Send();
-
-
-
-==== Parameters ====
-===== sgm =====
+==== NewMailMessage(SendGrid.Helpers.Mail.SendGridMessage) ====
+===== Parameters =====
+====== sgm ======
 a SendGridMessage mail message
+Load a SendGridMessage mail message into this message
+'''For example:''' This sample shows how to call the NewMailMessage method.
+  // translate the message from json string of SendGrid message type
+  JavaScriptSerializer j = new JavaScriptSerializer();
+  SendGridMessage _sgm = (SendGridMessage)j.Deserialize(_jsonString, typeof(SendGridMessage));
+  IEMail _email = new EMail(Log.Logger).NewMailMessage(_sgm).Send();
 
-==== Return Value ====
+===== Return Value =====
 IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.GetMailMessage ===
+==== GetMailMessage() ====
 Get the current MailMessage
-
-==== Return Value ====
+===== Return Value =====
 the current MailMessage
 
 
 ----
 
 
-=== IEMail.From(System.String) ===
+==== From(System.String) ====
+===== Parameters =====
+====== fromAddress ======
+an email address
 Set the single from email address
-
-==== Parameters ====
-===== fromAddress =====
-an email address
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.From(System.String,System.String) ===
+==== From(System.String,System.String) ====
+===== Parameters =====
+====== fromAddress ======
+an email address
+====== name ======
+display name of the email address
 Set the single from email address
-
-==== Parameters ====
-===== fromAddress =====
-an email address
-===== name =====
-display name of the email address
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.From(System.Net.Mail.MailAddress) ===
+==== From(System.Net.Mail.MailAddress) ====
+===== Parameters =====
+====== fromAddress ======
+A MailAddress, including an email address and the name
 Set the single from email address
-
-==== Parameters ====
-===== fromAddress =====
-A MailAddress, including an email address and the name
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.To(System.String) ===
+==== To(System.String) ====
+===== Parameters =====
+====== toAddress ======
+an email address
 Add a to email address.
-
-==== Parameters ====
-===== toAddress =====
-an email address
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.To(System.String,System.String) ===
+==== To(System.String,System.String) ====
+===== Parameters =====
+====== toAddress ======
+an email address
+====== name ======
+display name of the email address
 Add a to email address.
-
-==== Parameters ====
-===== toAddress =====
-an email address
-===== name =====
-display name of the email address
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.To(System.Net.Mail.MailAddress) ===
+==== To(System.Net.Mail.MailAddress) ====
+===== Parameters =====
+====== toAddress ======
+A MailAddress, including an email address and the name
 Add a to email address.
-
-==== Parameters ====
-===== toAddress =====
-A MailAddress, including an email address and the name
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.CC(System.String) ===
-Add a carbon copy (cc) email address
-
-==== Parameters ====
-===== ccAddress =====
+==== CC(System.String) ====
+===== Parameters =====
+====== ccAddress ======
 an email address
-
-==== Return Value ====
+Add a carbon copy (cc) email address
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.CC(System.String,System.String) ===
-Add a carbon copy (cc) email address
-
-==== Parameters ====
-===== ccAddress =====
+==== CC(System.String,System.String) ====
+===== Parameters =====
+====== ccAddress ======
 an email address
-===== name =====
+====== name ======
 display name of the email address
-
-==== Return Value ====
-itself, IEMail to allow fluent design.
-
-
-----
-
-
-=== IEMail.CC(System.Net.Mail.MailAddress) ===
 Add a carbon copy (cc) email address
+===== Return Value =====
+itself, IEMail to allow fluent design.
 
-==== Parameters ====
-===== ccAddress =====
+
+----
+
+
+==== CC(System.Net.Mail.MailAddress) ====
+===== Parameters =====
+====== ccAddress ======
 A MailAddress, including an email address and the name
-
-==== Return Value ====
+Add a carbon copy (cc) email address
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.BCC(System.String) ===
-Add a blind carbon copy (bcc) email address
-
-==== Parameters ====
-===== bccAddress =====
+==== BCC(System.String) ====
+===== Parameters =====
+====== bccAddress ======
 an email address
-
-==== Return Value ====
+Add a blind carbon copy (bcc) email address
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.BCC(System.String,System.String) ===
-Add a blind carbon copy (bcc) email address
-
-==== Parameters ====
-===== bccAddress =====
+==== BCC(System.String,System.String) ====
+===== Parameters =====
+====== bccAddress ======
 an email address
-===== name =====
+====== name ======
 display name of the email address
-
-==== Return Value ====
-itself, IEMail to allow fluent design.
-
-
-----
-
-
-=== IEMail.BCC(System.Net.Mail.MailAddress) ===
 Add a blind carbon copy (bcc) email address
-
-==== Parameters ====
-===== bccAddress =====
-A MailAddress, including an email address and the name
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.Subject(System.String) ===
-Set the email subject line
+==== BCC(System.Net.Mail.MailAddress) ====
+===== Parameters =====
+====== bccAddress ======
+A MailAddress, including an email address and the name
+Add a blind carbon copy (bcc) email address
+===== Return Value =====
+itself, IEMail to allow fluent design.
 
-==== Parameters ====
-===== subject =====
+
+----
+
+
+==== Subject(System.String) ====
+===== Parameters =====
+====== subject ======
 Email subject line
-
-==== Return Value ====
+Set the email subject line
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.Body(System.String) ===
-Set the email body/text.
-
-==== Parameters ====
-===== body =====
+==== Body(System.String) ====
+===== Parameters =====
+====== body ======
 Email body
-
-==== Return Value ====
+Set the email body/text.
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.Html(System.Boolean) ===
-Is the mail message body Html
-
-==== Parameters ====
-===== isBodyHtml =====
+==== Html(System.Boolean) ====
+===== Parameters =====
+====== isBodyHtml ======
 true ot false, is body Html
-
-==== Return Value ====
+Is the mail message body Html
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.Attachment(System.Byte[],System.String,System.String) ===
-Set an email attachment.
-
-==== Parameters ====
-===== buffer =====
+==== Attachment(System.Byte[],System.String,System.String) ====
+===== Parameters =====
+====== buffer ======
 byte array of the file to attach
-===== displayName =====
+====== displayName ======
 file name of the attachment
-===== mimeType =====
+====== mimeType ======
 mime type of the attachment
-
-==== Return Value ====
+Set an email attachment.
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.Send ===
+==== Send() ====
 Send the email and any attachments, via the means defined in the appSetting:
 * Email:UseService.
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.SendAsync ===
+==== SendAsync() ====
 Use MMPA.Library.EMailing to send out the message/attachments.
 After sending clean-up the attachments and the streams and finally the mail-message.
-
-==== Return Value ====
+===== Return Value =====
 return its self
 
 
 ----
 
 
-=== IEMail.SendSmtp ===
+==== SendSmtp() ====
 Send the email and any attachments, via the SMTP.
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.SendSmtpAsync ===
+==== SendSmtpAsync() ====
 Send the email and any attachments, via the SMTP async task.
-
-==== Return Value ====
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.ToSendGrid ===
+==== ToSendGrid() ====
 Translate from MailMessage to SendGridMessage.
-
-==== Return Value ====
+===== Return Value =====
 SendGridMessage
 
 
 ----
 
 
-=== IEMail.SendSendGridAsync(System.String) ===
-Send the email and any attachments, via the SendGrid async task.
-
-==== Parameters ====
-===== apiKey =====
+==== SendSendGridAsync(System.String) ====
+===== Parameters =====
+====== apiKey ======
 The SendGrid api key
-
-==== Return Value ====
+Send the email and any attachments, via the SendGrid async task.
+===== Return Value =====
 itself, IEMail to allow fluent design.
-=== Properties ===
-==== MailgunUrl ====
-Property to override the default MailGun URL.
 
 
 ----
 
 
-=== IEMail.ToMailGun ===
+=== Properties ===
+==== MailgunUrl ====
+Property to override the default MailGun URL.
+==== ToMailGun() ====
 Translate from MailMessage to MultipartFormDataContent.
-
-==== Return Value ====
+===== Return Value =====
 MultipartFormDataContent (see unit test)
 
 
 ----
 
 
-=== IEMail.SendMailGunAsync(System.String,System.String) ===
-Send the email and any attachments, via the MailGun async task.
-Note: this was not tested (did not have an account).
-
-==== Parameters ====
-===== apiKey =====
+==== SendMailGunAsync(System.String,System.String) ====
+===== Parameters =====
+====== apiKey ======
 The MailGun api key.
-===== domainName =====
+====== domainName ======
 Your domain defined with MailGun.
-
-==== Return Value ====
+Send the email and any attachments, via the MailGun async task.
+            Note: this was not tested (did not have an account).
+===== Return Value =====
 itself, IEMail to allow fluent design.
 
 
 ----
 
 
-=== IEMail.Logs(System.Int32) ===
-retrurn the last few log messages...
-
-==== Parameters ====
-===== lastCount =====
+==== Logs(System.Int32) ====
+===== Parameters =====
+====== lastCount ======
 Count of last log records to return
-
-==== Return Value ====
+retrurn the last few log messages...
+===== Return Value =====
 list of strings
+'''Remarks:''' Output from ILogger
 
 
 ----
 
 
-=== IEMail.Emails ===
-Output a list of string of the last &#35; of emails sent
-
-==== Return Value ====
+==== Emails() ====
+Output a list of string of the last # of emails sent
+===== Return Value =====
 list of strings
+
