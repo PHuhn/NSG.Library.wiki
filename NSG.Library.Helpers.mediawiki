@@ -4,45 +4,53 @@ The helper methods are in three classes as follows:
 * Files and file system utilities (Files),
 * Operation system (OS) command execution (OS).
 
-== Config (NSG.Library.Helpers.Config) ==
-Static helpers for handling AppSettings configuration.
+= Assembly: NSG.Library.Helpers =
+= Namespace: NSG.Library.Helpers =
+The namespace contains a collection of static helper methods.
 
-=== GetStringAppSettingConfigValue(System.String,System.String) ===
-Get a value from the AppSetting section of the web config.
-==== Parameters ====
-===== configAppKey =====
+
+----
+
+
+== Class: Config ==
+Static helpers for handling AppSettings configuration.
+=== Methods ===
+==== GetStringAppSettingConfigValue(System.String,System.String) ====
+===== Parameters =====
+====== configAppKey ======
 AppSetting key value
-===== defaultValue =====
+====== defaultValue ======
 if not found return this value
-==== Return Value ====
+Get a value from the AppSetting section of the web config.
+===== Return Value =====
 string of the value in the appSetting section in the config file.
 
 
 ----
 
 
-=== GetBoolAppSettingConfigValue(System.String,System.Boolean) ===
-Get a value from the AppSetting section of the web config.
-==== Parameters ====
-===== configAppKey =====
+==== GetBoolAppSettingConfigValue(System.String,System.Boolean) ====
+===== Parameters =====
+====== configAppKey ======
 AppSetting key value
-===== defaultValue =====
+====== defaultValue ======
 if not found return this boolean value
-==== Return Value ====
+Get a value from the AppSetting section of the web config.
+===== Return Value =====
 boolean value in the appSetting section in the config file.
 
 
 ----
 
 
-=== GetIntAppSettingConfigValue(System.String,System.Int32) ===
-Get a value from the AppSetting section of the web config.
-==== Parameters ====
-===== configAppKey =====
+==== GetIntAppSettingConfigValue(System.String,System.Int32) ====
+===== Parameters =====
+====== configAppKey ======
 AppSetting key value
-===== defaultValue =====
+====== defaultValue ======
 if not found return this integer value
-==== Return Value ====
+Get a value from the AppSetting section of the web config.
+===== Return Value =====
 integer value in the appSetting section in the config file.
 
 
@@ -51,88 +59,79 @@ integer value in the appSetting section in the config file.
 
 == Class: Files ==
 Static helpers for handling files.
-
-
-----
-
-
-=== Files.TempFileName(System.String,System.String) ===
-Create a temporary file name.
-==== Parameters ====
-===== prefix =====
+=== Methods ===
+==== TempFileName(System.String,System.String) ====
+===== Parameters =====
+====== prefix ======
 first part of file name
-====== file 'prefix' examples: ======
-* tmp
-* ni (as in app initials)
-* nsg (as in company initials)
-
-==== Parameters ====
-===== extent =====
+'''For example:''' file 'prefix' examples:
+*  tmp
+*  ni (as in app initials)
+*  nsg (as in company initials)
+====== extent ======
 the temporary file name extension:
-====== file 'extent' examples: ======
-* txt
-* tmp
-* log
-
-==== Return Value ====
+'''For example:''' file 'extent' examples:
+*  txt
+*  tmp
+*  log
+Create a temporary file name.
+===== Return Value =====
 string of prefix followed by GUID and extent
 
 
 ----
 
 
-=== Files.DeleteFile(System.String) ===
+==== DeleteFile(System.String) ====
+===== Parameters =====
+====== fullFilePathAndName ======
+full path and file name
 Delete the file
 
-==== Parameters ====
-===== fullFilePathAndName =====
-full path and file name
-
 
 ----
 
 
-=== Files.MakeDirectory(System.String) ===
+==== MakeDirectory(System.String) ====
+===== Parameters =====
+====== directoryName ======
+name of the new direcory
 Make a directory
 
-==== Parameters ====
-===== directoryName =====
-name of the new direcory
-
 
 ----
 
 
-=== Files.FileToByteArray(System.String) ===
+==== FileToByteArray(System.String) ====
+===== Parameters =====
+====== filePath ======
+full path and file name
 Read a file into a in-memory byte array.
-
-==== Parameters ====
-===== filePath =====
-full path and file name
-
-==== Return Value ====
+===== Return Value =====
 byte array
+'''Remarks:''' The opposite of ByteArrayToFile
 
 
 ----
 
 
-=== Files.ByteArrayToFile(System.Byte[],System.String) ===
-Write a file from an in-memory a byte array.
-
-==== Parameters ====
-===== file =====
+==== ByteArrayToFile(System.Byte[],System.String) ====
+===== Parameters =====
+====== file ======
 byte array
-
-==== Parameters ====
-===== fullFileName =====
+====== fullFileName ======
 full path and file name
+Write a file from an in-memory byte array.
+'''Remarks:''' The opposite of FileToByteArray
 
 
 ----
 
 
-=== Files.FileNameCleaner(System.String) ===
+==== FileNameCleaner(System.String) ====
+===== Parameters =====
+====== fileName ======
+file name with out path
 Remove the following reserved characters and replace with a space.
 *   (less than)
 * > (greater than)
@@ -145,26 +144,77 @@ Remove the following reserved characters and replace with a space.
 * * (asterisk)
 * , (comma)
 *   (amperstand)
-
-==== Parameters ====
-===== fileName =====
-file name with out path
-==== Return Value ====
+===== Return Value =====
 A clean file name
+            
 
 
 ----
 
 
-== OS (NSG.Library.Helpers.OS) ==
+== Class: OS ==
 Static helpers for handling Operating System interaction.
-
-=== CallOperatingSystemCmd(System.String,System.String) ===
-Execute the operating system command.
-==== Parameters ====
-===== cmdStr =====
+=== Methods ===
+==== CallOperatingSystemCmd(System.String,System.String) ====
+===== Parameters =====
+====== cmdStr ======
 The command string to execute in the operating system.
-===== workingDirectory =====
+====== workingDirectory ======
 The base directory to start the OS command.
-==== Return Value ====
+Execute the operating system command.
+===== Return Value =====
 String of the output of the command.
+
+
+----
+
+
+== Class: System.Extensions ==
+Static helpers extension methods, namespaced to system, so it extends system class if included.
+=== Methods ===
+==== GetName(System.Enum) ====
+===== Parameters =====
+====== value ======
+an enum value
+Get simple name of the enum value
+===== Return Value =====
+string of literal name of the enum
+
+
+----
+
+
+==== GetDescription(System.Enum) ====
+===== Parameters =====
+====== value ======
+an enum value
+Convert the enum description to the literal name of the enum.
+[System.ComponentModel.Description("Warehouse Shipping")]Shipping
+===== Return Value =====
+string of literal description of the enum
+
+
+----
+
+
+==== GetValues``1(System.Type) ====
+===== Parameters =====
+====== T ======
+an enum type
+====== enumType ======
+an enum type
+Get an enumeration of the enum type
+===== Return Value =====
+IEnumerable of T
+
+
+----
+
+
+==== ToDictionary(System.Type) ====
+===== Parameters =====
+====== enumType ======
+an enum type
+Dictionary of all values and descriptions
+===== Return Value =====
+Dictionary of all values and descriptions
