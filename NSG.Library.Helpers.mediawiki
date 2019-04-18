@@ -1,8 +1,9 @@
 NSG.Library.Helpers is a collection of support helper (static) methods.
-The helper methods are in three classes as follows:
+The helper methods are in four classes as follows:
 * App setting configuration retrieval (Config),
 * Files and file system utilities (Files),
 * Operation system (OS) command execution (OS).
+* System extensions.
 
 = Assembly: NSG.Library.Helpers =
 = Namespace: NSG.Library.Helpers =
