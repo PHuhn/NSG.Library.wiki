@@ -17,7 +17,9 @@ Finally, it needs the following appSettings (see the tests):
 
 == Class: EMail ==
 A fluent interface for smtp mail message
-'''Remarks:''' Example: <code>new EMail( from, to, "Subject", "Body").Send()</code>
+
+'''Example:'''
+  new EMail( from, to, "Subject", "Body").Send();
 === Fields ===
 ==== Logging ====
 This is an implementation of ILogging.  Errors are loggged
@@ -34,6 +36,7 @@ Email subject line
 ====== message ======
 Email body
 Instantiate the SMTP MailMessage class using the four parameters.
+
 '''For example:''' This sample shows how to call this constructor.
   IEMail _mail = new EMail("testfrom@example.com", "testto@example.com", "Sending email is Fun", "This is a test email.").Send();
 ===== Return Value =====
@@ -56,6 +59,7 @@ Email subject line
 ====== message ======
 Email body
 Instantiate the SMTP MailMessage class using the four parameters.
+
 '''For example:''' This sample shows how to call this constructor.
   IEMail _mail = new EMail(Log.Logger, "testfrom@example.com", "testto@example.com", "Sending email is Fun", "This is a test email.").Send();
 ===== Return Value =====
@@ -67,6 +71,7 @@ IEMail to allow fluent design.
 
 ==== EMail() ====
 Instantiate the SMTP MailMessage class using no parameters.
+
 '''For example:''' This sample shows how to call this constructor.
   MailAddress _from = new MailAddress("testfrom@example.com", "Example From User");
   MailAddress _to = new MailAddress("testto@example.com", "Example To User");
@@ -85,6 +90,7 @@ IEMail to allow fluent design.
 ====== logging ======
 This injects an implementation of ILogging from NSG.Library.Logger
 Instantiate the SMTP MailMessage class using one parameter of logging.
+
 '''For example:''' This sample shows how to call this constructor.
   MailAddress _from = new MailAddress("testfrom@example.com", "Example From User");
   MailAddress _to = new MailAddress("testto@example.com", "Example To User");
